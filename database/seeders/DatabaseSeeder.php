@@ -30,6 +30,12 @@ class DatabaseSeeder extends Seeder
                 'peran' => 'pemilik',
                 'tenant_id' => $tenant->id,
             ]);
+
+            \App\Models\Property::create([
+                'tenant_id' => $tenant->id,
+                'nama' => $nama,
+                'alamat' => 'Pamulang (dummy)',
+            ]);
         }
     }
 }

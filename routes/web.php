@@ -14,3 +14,8 @@ Route::middleware('auth')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
+
+Route::middleware(['auth', \App\Http\Middleware\HanyaPemilik::class])->group(function () {
+    Route::resource('rooms', \App\Http\Controllers\RoomController::class)
+        ->only(['index', 'store', 'destroy']);
+});
