@@ -2,6 +2,10 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('invoices:terbitkan')->dailyAt('06:00');
+Schedule::command('invoices:tandai-terlambat')->dailyAt('00:30');
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
