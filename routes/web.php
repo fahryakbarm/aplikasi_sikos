@@ -16,6 +16,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', \App\Http\Middleware\HanyaPemilik::class])->group(function () {
+    Route::resource('residents', \App\Http\Controllers\ResidentController::class)->only(['index', 'store']);
+    Route::resource('leases', \App\Http\Controllers\LeaseController::class)->only(['index', 'store']);
+    Route::patch('leases/{lease}/extend', [\App\Http\Controllers\LeaseController::class, 'extend'])->name('leases.extend');
+    Route::patch('leases/{lease}/end', [\App\Http\Controllers\LeaseController::class, 'end'])->name('leases.end');
     Route::resource('rooms', \App\Http\Controllers\RoomController::class)
         ->only(['index', 'store', 'destroy']);
 });

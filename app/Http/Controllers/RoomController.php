@@ -34,6 +34,9 @@ class RoomController extends Controller
 
     public function destroy(Room $room)
     {
+        if (\App\Models\Lease::where('room_id', $room->id)->exists()) {
+    return back()->withErrors('Kamar punya riwayat kontrak, tidak bisa dihapus.');
+    }
         $room->delete();
 
         return back();
