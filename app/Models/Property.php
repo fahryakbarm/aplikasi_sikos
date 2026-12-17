@@ -10,4 +10,9 @@ class Property extends Model
     use MilikTenant;
 
     protected $guarded = [];
+
+    public function rooms()
+    {
+        return $this->hasMany(Room::class);
+    }
 }

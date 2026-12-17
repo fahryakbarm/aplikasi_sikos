@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Support\Facades\DB;
+use App\Services\NotificationService;
 
 class InvoiceController extends Controller
 {
@@ -32,7 +33,9 @@ class InvoiceController extends Controller
             ]);
 
             $invoice->update(['status' => 'lunas']);
+            NotificationService::antrekan($invoice, 'konfirmasi_pembayaran');
         });
+        
 
         return back();
     }

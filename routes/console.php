@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('invoices:terbitkan')->dailyAt('06:00');
 Schedule::command('invoices:tandai-terlambat')->dailyAt('00:30');
+Schedule::command('invoices:pengingat')->dailyAt('08:00');
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

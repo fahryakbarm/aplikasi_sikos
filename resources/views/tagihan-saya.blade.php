@@ -1,8 +1,10 @@
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <h2>Tagihan Saya</h2>
 <a href="/dashboard">Kembali</a>
+<p id="pesan" style="color:red"></p>
 
 <table border="1" cellpadding="6">
-    <tr><th>Periode</th><th>Kamar</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th><th>Riwayat bayar</th></tr>
+    <tr><th>Periode</th><th>Kamar</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th><th>Riwayat bayar</th><th>Aksi</th></tr>
     @foreach ($invoices as $i)
         <tr>
             <td>{{ $i->periode }}</td>
@@ -15,7 +17,40 @@
                     {{ $p->metode }}, {{ $p->waktu_bayar }}<br>
                 @endforeach
             </td>
+            <td>
+                @if ($i->status !== 'lunas')
+                    <button onclick="bayar({{ $i->id }})">Bayar online</button>
+                @endif
+            </td>
         </tr>
     @endforeach
 </table>
-<p><em>Tombol bayar online ditambahkan di tahap Midtrans.</em></p>
+
+<script src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key="{{ config('services.midtrans.client_key') }}"></script>
+<script>
+async function bayar(id) {
+    const pesan = document.getElementById('pesan');
+    pesan.textContent = '';
+
+    const res = await fetch('/tagihan-saya/' + id + '/bayar', {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+            'Accept': 'application/json',
+        },
+    });
+
+    if (!res.ok) {
+        pesan.textContent = 'Tidak bisa memulai pembayaran.';
+        return;
+    }
+
+    const data = await res.json();
+    window.snap.pay(data.token, {
+        onSuccess: () => location.reload(),
+        onPending: () => location.reload(),
+        onError: () => { pesan.textContent = 'Pembayaran gagal.'; },
+    });
+}
+</script>

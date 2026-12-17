@@ -6,6 +6,7 @@ use App\Models\Invoice;
 use App\Models\Lease;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use App\Services\NotificationService;
 
 class TerbitkanTagihan extends Command
 {
@@ -42,7 +43,7 @@ class TerbitkanTagihan extends Command
 
             if ($invoice->wasRecentlyCreated) {
                 $dibuat++;
-                // Tahap WhatsApp: pesan "tagihan terbit" diantrekan di sini.
+                NotificationService::antrekan($invoice, 'tagihan_terbit');
             }
         }
 
